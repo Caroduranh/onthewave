@@ -109,8 +109,15 @@ h2{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-1px}
 .wa:hover{transform:translateY(-2px)}
 
 /* countdown */
-.countdown{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:20px 0 0;padding:10px 18px;border-radius:999px;background:rgba(255,243,232,.14);font-size:15px;font-weight:600}
-.countdown b{font-variant-numeric:tabular-nums}
+.cd-big{margin:30px auto 0;max-width:620px;padding:22px 18px 20px;border-radius:24px;background:rgba(255,243,232,.14)}
+.cd-label{margin:0;font-size:clamp(15px,2.4vw,18px);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.cd-units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.cd-units div{background:var(--cream);color:var(--red);border-radius:16px;padding:14px 4px 10px}
+.cd-units b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,11vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.cd-units span{display:block;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
+.cd-foot{margin:14px 0 0;font-size:15px;font-weight:600;opacity:.95}
+.map{margin-top:20px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.map iframe{display:block;width:100%;height:clamp(320px,55vw,460px);border:0}
 .badge{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:var(--red);color:var(--cream);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 
 /* faq */
@@ -161,7 +168,11 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
       <p class="sub">Learn to mix in 4 intensive sessions with Caro Durán. No experience and no gear needed: you show up, learn, and leave mixing.</p>
       <a class="cta" href="#precio">Reserve your spot with $50</a>
       <p class="note">Black Friday through Saturday, December 5 · New group: Saturdays 6–9 p.m. starting December 5 · Flux Studios, NYC</p>
-      <div><p class="countdown" id="cd"><span id="cd-text">Black Friday through Saturday, December 5</span><span aria-hidden="true">·</span><span>Limited spots</span></p></div>
+      <div class="cd-big" id="cd">
+        <p class="cd-label" id="cd-label">Black Friday ends in</p>
+        <div class="cd-units" id="cd-units"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>sec</span></div></div>
+        <p class="cd-foot">Through Saturday, December 5 · Limited spots</p>
+      </div>
       <img src="flx4.png" alt="Pioneer DDJ-FLX4 controller">
     </div>
   </div>
@@ -203,6 +214,7 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
       </div>
       <p class="when" style="margin-top:28px"><strong>Group 1:</strong> Mondays, 6:00 to 9:00 p.m. · started November 30 (Dec 7, 14 and 21)</p>
       <p class="when"><strong>Location:</strong> Flux Studios · 154 E 2nd St, New York, NY 10009 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Flux+Studios+154+E+2nd+St+New+York+NY+10009" style="color:var(--red);font-weight:600">View on Google Maps</a></p>
+      <div class="map"><iframe src="https://www.google.com/maps?q=Flux+Studios,+154+E+2nd+St,+New+York,+NY+10009&amp;z=16&amp;output=embed" title="Map of Flux Studios" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
   </section>
 
@@ -306,24 +318,17 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
 <script>
 (function(){
   var deadline = new Date('2026-12-05T18:00:00-05:00').getTime();
-  var lastCall = new Date('2026-12-04T00:00:00-05:00').getTime();
-  var el = document.getElementById('cd-text');
+  var $ = function(id){ return document.getElementById(id); };
+  function p(n){ return n < 10 ? '0' + n : '' + n; }
   function tick(){
     var ms = deadline - Date.now();
-    if (ms <= 0) { el.textContent = 'Last spots · Message us for the next group'; return; }
-    if (Date.now() >= lastCall) {
-      var hh = Math.floor(ms/3600000), mm = Math.floor(ms%3600000/60000);
-      el.innerHTML = 'Last spots · We start Saturday the 5th · <b>' + hh + '</b> h <b>' + mm + '</b> min left';
-      return;
-    }
-    var d = Math.floor(ms/86400000), h = Math.floor(ms%86400000/3600000), m = Math.floor(ms%3600000/60000);
-    var parts = [];
-    if (d > 0) parts.push('<b>' + d + '</b> ' + (d === 1 ? 'day' : 'days'));
-    parts.push('<b>' + h + '</b> h');
-    if (d === 0) parts.push('<b>' + m + '</b> min');
-    el.innerHTML = 'Black Friday ends Saturday the 5th · ' + parts.join(' ') + ' left';
+    if (ms <= 0) { $('cd-label').textContent = 'Last spots · Message us for the next group'; $('cd-units').style.display = 'none'; return; }
+    $('cd-d').textContent = Math.floor(ms/86400000);
+    $('cd-h').textContent = p(Math.floor(ms%86400000/3600000));
+    $('cd-m').textContent = p(Math.floor(ms%3600000/60000));
+    $('cd-s').textContent = p(Math.floor(ms%60000/1000));
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
