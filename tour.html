@@ -58,6 +58,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 #gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:9;color:var(--mut)}
 </style>
 <style>
+#lesson{position:relative}
+#lesson .blur{filter:blur(5px);user-select:none;pointer-events:none}
+#lesson .lockb{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none}
+#midi,#learnbox{display:none!important}
+.lockcta{position:absolute;left:50%;top:260px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));z-index:3;background:var(--p1);border:1px solid var(--gold);border-radius:20px;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.lockcta h3{font-size:24px;text-transform:uppercase}
+.lockcta p{color:var(--mut);margin:10px 0 0}
+.lbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.lbtns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;text-decoration:none}
+.lgo{background:var(--red);color:#fff}.lwa{border:1px solid var(--line);color:var(--ink)}
 .tourbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:rgba(214,177,106,.12);border:1px solid var(--gold);font-size:14px}
 .tourbar a{background:var(--gold);color:#0E111C;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px;white-space:nowrap}
 #tour{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,6,10,.72);padding:16px}
@@ -71,14 +81,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 </style>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh"><div class="box">
   <h2 id="tourh">Bienvenido al campus</h2>
-  <p>Así se ve la zona de temáticas que tienen los estudiantes del curso DJ desde cero.</p>
+  <p>Así se ve la zona de temáticas que tienen los estudiantes del curso DJ desde cero. Abre cualquier temática para ver una muestra.</p>
   <ol>
     <li><span><b>Elige una temática</b> de la caja de discos: ritmo, la onda, loops, EQ y más.</span></li>
     <li><span><b>Lee el resumen</b> con lo más importante de cada clase.</span></li>
-    <li><span><b>Practica</b>: escucha, toca y prueba. Si tienes controladora, la puedes conectar.</span></li>
+    <li><span><b>Practica</b>: escucha, toca y prueba. Los estudiantes pueden conectar su controladora.</span></li>
     <li><span><b>Haz el repaso</b> de tres preguntas para marcarla como aprendida.</span></li>
   </ol>
-  <p style="font-size:13px">Es un tour: puedes explorar todo, pero tu progreso no se guarda.</p>
+  <p style="font-size:13px">Es un tour: verás el comienzo de cada temática. La clase completa es para los estudiantes del curso.</p>
   <button id="tourgo">Empezar el tour</button>
 </div></div>
 
@@ -499,55 +509,71 @@ function open(id){
   const firstPrac=stg.children[1];if(firstPrac&&!firstPrac.classList.contains('prac'))firstPrac.insertAdjacentHTML('beforebegin','<div class="prac">Práctica interactiva</div>');
   L.scrollIntoView({behavior:'smooth',block:'start'});
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  lockLesson(L);
+}
+/* ---------- tour: solo una probadita, el resto borroso ---------- */
+function lockLesson(L){
+  let budget=150;const ABC='abcdefghijklmnopqrstuvwxyzáéíóú';
+  const scr=t=>t.replace(/[^\s.,;:¿?¡!()\-]/g,()=>ABC[Math.floor(Math.random()*ABC.length)]);
+  const w=document.createTreeWalker(L,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest('h2,script,style')?1:3});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const v=n.nodeValue;if(n.parentElement.closest('.stage')&&!n.parentElement.closest('.sum > h3'))budget=0;
+    if(budget>=v.length){budget-=v.length;return}
+    const keep=v.slice(0,Math.max(budget,0)),rest=v.slice(Math.max(budget,0));budget=0;
+    const f=document.createDocumentFragment();if(keep)f.append(keep);
+    const sp=document.createElement('span');sp.className='blur';sp.textContent=scr(rest);f.append(sp);n.replaceWith(f)});
+  const stg=L.querySelector('.stage');if(stg)[...stg.children].slice(1).forEach(c=>c.classList.add('lockb'));
+  L.querySelectorAll('button,input,canvas,[data-midi]').forEach(e=>{e.setAttribute('tabindex','-1');e.disabled=true});
+  L.insertAdjacentHTML('beforeend',`<div class="lockcta"><h3>Esto es solo una probadita</h3><p>Inscríbete al curso DJ desde cero y abre la clase completa: el resumen, la práctica interactiva y el repaso.</p><div class="lbtns"><a class="lgo" href="dj.html#precio">Reserva tu cupo</a><a class="lwa" href="https://wa.me/19293127742?text=Hola%20On%20the%20Wave%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20DJ%20desde%20cero">Escríbenos por WhatsApp</a></div></div>`);
 }
 /* ---------- RESÚMENES (de la guía de clases) ---------- */
 const SUM={
-ritmo:`<div class="sg"><div><h4>¿Qué es el ritmo?</h4><p>Es el patrón de sonidos que se repite en el tiempo. En la música electrónica el bombo (kick) suele marcar el tiempo 1 de cada compás. En la pantalla lo ves como picos de sonido alineados cada cierto tiempo.</p></div>
-<div><h4>¿Qué es el BPM?</h4><p>Beats Per Minute: pulsaciones por minuto. Es la velocidad de la canción; a más BPM, más rápida.</p>
-<ul class="kv"><li><b>60–90</b> lento · chill</li><li><b>90–120</b> medio · pop, house</li><li><b>120–140</b> rápido · house, techno</li><li><b>140+</b> muy rápido · techno, hardstyle</li></ul></div>
-<div><h4>¿Qué es el compás o bar?</h4><p>La división del tiempo en partes iguales que se repiten. El número de arriba dice cuántos tiempos tiene cada compás.</p>
-<ul class="kv"><li><b>4/4</b> 4 tiempos por compás (el más común)</li><li><b>3/4</b> 3 tiempos por compás (menos común)</li></ul></div></div>`,
-onda:`<div class="sg"><div><h4>La onda tiene colores</h4><p>Rekordbox pinta cada canción según sus frecuencias. Así sabes, sin escuchar, dónde está el bombo, dónde entran las voces y dónde brillan los platillos.</p></div>
-<div><h4>Los tres colores</h4><ul class="kv"><li><b style="color:var(--low)">Azul</b> bajos (LOW): sonidos graves, kicks, bajo</li><li><b style="color:var(--mid)">Naranja</b> medios (MID): voces, synths, cuerpo</li><li><b style="color:var(--hi)">Blanco</b> altos (HIGH): hats, brillo, detalles</li></ul></div>
-<div><h4>Para qué sirve</h4><p>Una zona muy azul es una parte con bombo y bajo fuertes; si de pronto el azul desaparece, viene un break. Leer los colores te ayuda a decidir cuándo entrar con la otra canción y qué perilla del EQ mover.</p></div></div>`,
-loops:`<div class="sg"><div><h4>¿Qué es un loop?</h4><p>Una sección de la canción que se repite automáticamente. Si haces un loop de 4 tiempos, Rekordbox repite esos mismos 4 tiempos una y otra vez.</p>
-<p>Sirve para extender una parte, mezclar con más tiempo, crear transiciones, mantener el ritmo y hacer performances.</p></div>
-<div><h4>Los botones del loop</h4><ul class="kv"><li><b>IN</b> marca el inicio: dónde empieza la repetición</li><li><b>OUT</b> marca el final: el loop queda activo y la canción empieza a repetirse</li><li><b>X2</b> duplica el tamaño: 4 → 8 → 16 beats. Perfecto para extender mezclas</li><li><b>1/2</b> reduce el tamaño: 8 → 4 → 2 beats. Útil para crear energía o efectos rápidos</li></ul></div>
-<div class="tip"><h4>Consejo importante</h4><p>Haz loops donde el compás esté estable, el kick esté claro y las líneas del grid estén alineadas. Si el grid está mal, el loop va a sonar fuera de tiempo.</p></div></div>`,
-cue:`<div class="sg"><div><h4>¿Qué es el CUE?</h4><p>Un marcador: guarda el punto exacto donde quieres empezar la canción. Se usa para iniciar una mezcla, preparar un drop o regresar rápido a un punto.</p></div>
-<div><h4>¿Cómo funciona?</h4><p>Cuando oprimes CUE, ese punto queda guardado. Mientras mantienes el botón presionado, la canción suena; cuando lo sueltas, regresa automáticamente al punto CUE. Así escuchas antes de lanzar la canción.</p></div>
-<div class="tip"><h4>Truco de DJs</h4><p>Mantén CUE oprimido para escuchar y, cuando quieras lanzar la canción, presiona PLAY. Así entra exactamente a tiempo.</p>
-<ul class="kv"><li><b>CUE</b> un punto principal</li><li><b>HOT CUE</b> puntos que puedes guardar en los pads</li></ul></div></div>`,
-camelot:`<div class="sg"><div><h4>Tonalidad</h4><p>Es el centro musical de una canción. Ayuda a que las mezclas suenen armónicas y limpias. Existen 12 notas:</p>
-<p class="notes">C · C# · D · D# · E · F · F# · G · G# · A · A# · B<br><span>Do · Do# · Re · Re# · Mi · Fa · Fa# · Sol · Sol# · La · La# · Si</span></p>
-<p>Solo hay dos tipos de tonalidad, mayor y menor, y se nombran así: nota + tipo. Ejemplo: <b>C# menor</b>.</p></div>
-<div><h4>Sistema Camelot</h4><p>Simplifica las tonalidades para DJs: números del 1 al 12 y una letra.</p><ul class="kv"><li><b>A</b> menor</li><li><b>B</b> mayor</li></ul>
-<p>Mezclan bien: el mismo número (8A ↔ 8B) y los números vecinos con la misma letra (8A ↔ 7A ↔ 9A).</p></div>
-<div class="tip"><h4>Camelot y energía</h4><p>Camelot te da compatibilidad armónica y te ayuda a mezclar limpio. La energía da el impacto emocional y controla la pista. Pero la energía no es solo Camelot: depende de la intensidad, el groove, la percusión, la tensión y la dinámica.</p></div></div>`,
-eq:`<div class="sg"><div><h4>¿Cómo funciona la EQ?</h4><p>Divide la música en 3 zonas y cada perilla controla una parte del sonido:</p>
-<ul class="kv"><li><b style="color:var(--low)">LOW</b> graves, kick, bajo</li><li><b style="color:var(--mid)">MID</b> voces, synths, cuerpo</li><li><b style="color:var(--hi)">HIGH</b> hats, brillo, detalles</li></ul></div>
-<div><h4>Transición con EQ: el EQ swap</h4><p>La idea es quitar frecuencias de una canción mientras introduces las de la otra. Así evitas que los sonidos choquen: no chocan los kicks, no chocan los bajos y la mezcla suena limpia.</p></div>
-<div><h4>¿Cómo funciona el FILTER?</h4><p>Hace un "corte" de ondas: decide qué frecuencias pasan y cuáles desaparecen.</p>
-<ul class="kv"><li><b>A la derecha · HIGH PASS</b> se cortan los graves; quedan medios y agudos. Suena más brillante, ligero y delgado</li><li><b>A la izquierda · LOW PASS</b> se cortan los agudos; quedan graves y medios. Suena más oscuro, profundo y "cerrado"</li></ul></div></div>`,
-fx:`<div class="sg"><div><h4>¿Qué son los efectos?</h4><p>Los efectos (FX) modifican temporalmente el sonido de una canción. Sirven para crear transiciones, generar tensión, rellenar espacios y hacer la mezcla más creativa.</p></div>
-<div><h4>Efectos de particiones rítmicas</h4><ul class="kv"><li><b>ECHO</b> repite el sonido varias veces</li><li><b>SPIRAL</b> como el Echo, pero cada repetición cambia de tono y se desvanece: sensación de caída, movimiento y espacio</li></ul></div>
-<div><h4>Particiones de tiempo</h4><p>Deciden cuándo se repite el eco.</p><ul class="kv"><li><b>1</b> un compás completo</li><li><b>3/4</b> tres tiempos</li><li><b>1/2</b> medio compás</li><li><b>1/4</b> un cuarto de tiempo</li><li><b>1/8</b> un octavo: eco corto y muy rápido, ideal para efectos creativos</li></ul></div></div>`};
+ritmo:`<div class="sg"><div><h4>¿kúe mu bc árdls?</h4><p>bó qg bcnnch cr nbásdúh uus úb ssmbhb ré ej nerdsj. rá vf dssugl drwcsbtgpvr ny kosóo (ljhz) fwyhc sjqpík xo jtcdqn f yk eópn búvcyr. sz íá kkwltpsz oc ácú ipwv cbxwj us váojwm ívlaúolft dpbg yjexhm móépcf.</p></div>
+<div><h4>¿omr ií eá nér?</h4><p>iwnlv ímú hecfeh: vhapásfijae nrl tskúew. éq út uvxboíéyú év zr mmmmdpu; m bgc gof, dkt bdaser.</p>
+<ul class="kv"><li><b>dúlta</b> cégtm · euiúl</li><li><b>tlpddé</b> poppj · ced, xkxip</li><li><b>áwfqagú</b> úqlewr · óayqj, uécwéi</li><li><b>qlóf</b> lyh rryqku · htzzyé, gzhámxzhg</li></ul></div>
+<div><h4>¿qpl xa az ipigwt ú loz?</h4><p>óx lúlchdhp gkg ptítáa pó ulzucá vdómzwy gpí fn zukczúx. mo mxúcxf fe aesíoz uetá tpvóler reaazxu dqxóe négá égaigj.</p>
+<ul class="kv"><li><b>qhy</b> s kirnáeb óxl íovsáí (qn áóí qereq)</li><li><b>qaé</b> o yftayze fep txdrbk (vqqrp zydír)</li></ul></div></div>`,
+onda:`<div class="sg"><div><h4>bh giby dqora yíócokt</h4><p>qtqgwioqr zpqúh wqíí úóióríú gáoen dmo kcvhncgvjzd. íye úwuvl, eií eúohxúdm, ípfvá hfwn qm knglk, cxlak roowam kqt jqúcd ó zhídc iibíyfi yeá néóváúime.</p></div>
+<div><h4>róq spwk cibzwfn</h4><ul class="kv"><li><b style="color:var(--low)">íciú</b> auczi (cté): hciédoa krnóói, tebqw, húdf</li><li><b style="color:var(--mid)">ibfgóju</b> jqygjo (qvf): ilzai, baaxqr, gqphóo</li><li><b style="color:var(--hi)">dváunv</b> práím (qjwg): hkgá, íwxuem, lbáeacux</li></ul></div>
+<div><h4>íinf bcv áméqv</h4><p>jth wjbo ffi oail úk rkh búíjg lfa kmcpi q ughq yaciáce; ms bm ajjuhc sú qéye víwzítmykx, pejxt ue bááwí. qunx wzq eóqyqsá áz aávsz í wvúwuhc abeulú dmáorb uau rv hpia ozcxóqí r cvq cxxpizc éih xy ghxuo.</p></div></div>`,
+loops:`<div class="sg"><div><h4>¿pém cp óv jybt?</h4><p>uug ctekiux wj ts eapbpiv dwg vp jwqjoo oydírgjcópajocá. qú oimgó úó gcsc ex q iúletáu, qiídwlhpí ípmafa úpvo mjxenl m kdákaky kám d úógw aíx.</p>
+<p>jilcm mésc lónyiébi dbá vjuóe, hinqkgy lzú nía zyumóí, úrrgx cbóxnotyeuéj, pbóórefp nk jjixx u imuhj prvmdfufcgqí.</p></div>
+<div><h4>zpr hoókyon erg hcfk</h4><ul class="kv"><li><b>rc</b> khliz sg íaxénm: nxqgm ikybpis úl evqquzéégc</li><li><b>iíh</b> mmuon új éáéúa: eb nwyí zpúsp acmóóó á qé oohzdhe eqvdúáx w uéyíocryb</li><li><b>az</b> ehsóbuw jú euiqun: w y d d cj qúsgm. ihztaarj oiúk uáíhpqhr haúnwuj</li><li><b>bag</b> pívunc ih vnólhp: b w k w n lvmga. zjxé qcgp gjyág hohiyíj d útptfíh pnóvbút</li></ul></div>
+<div class="tip"><h4>eómbgat enbwbfmoíw</h4><p>íkx dcófk gfuóq xo bjvxmá lkof dacicln, úí drúy gmly ájázn c bwp glróog klx ípau nhzuy mbmboczób. ig xc ítkl ikúú tbi, xw wkói ja x ytózu úúcaá hd pwúoúy.</p></div></div>`,
+cue:`<div class="sg"><div><h4>¿mzi ón áp eóp?</h4><p>fa zóxjáwye: thkéko lz ztcqg myfhnc ubprr kfnídci tcgdnpw of henotív. hx réy vydy ájjisil ixi gohfhh, ejíósgkc mi hqqh u zduobdap íáháoó l bí jhdbg.</p></div>
+<div><h4>¿tásg óclqéfot?</h4><p>iyyvúa dutwtlg blk, ebg ibtxu ógáaá knvlftjc. gbzprpcn dzmvreurc uf mwinj vjnúbjxsíl, nn aéyzlug mxmgú; anífnd ác msíloyf, eabreuz ómcstólxqfeljfq fó cdmpy zzú. zgj eáúbópkb tóumc íw twáífu zé htmtégá.</p></div>
+<div class="tip"><h4>pfsgb mú qfm</h4><p>ldehxá ígb íráyvbvá kdmt oréuyjun j, shnmvl oqofaat pohoyt yá oáfzpmd, celnlczo qqvb. bue cóxky xqcbyqímuúz e aéctxw.</p>
+<ul class="kv"><li><b>ádg</b> eí pjúzó zfvzxóhcá</li><li><b>lty ifk</b> ítiíáo eiq úópgsi tqhklbg fm fuó ivkí</li></ul></div></div>`,
+camelot:`<div class="sg"><div><h4>mfzzidyqb</h4><p>ué lú éorqsw íídirué mx zli mlselky. cohft x úbj áqi juúésóv íkxaxb hejtunnql í bephtub. abasljd ql rhnsj:</p>
+<p class="notes">s · eg · l · tá · p · f · ea · ó · zh · w · eo · d<br><span>cu · eév · zi · mzi · úa · bu · árí · ltu · sotó · qx · phf · ía</span></p>
+<p>bbra mfh fbó ydatr vú gengqtuqu, unátf q jcjub, í xz pwramén xóo: cxuo f hdih. ubdkíxó: <b>wú éiwbi</b>.</p></div>
+<div><h4>urvnvzó qijuóúí</h4><p>gcíqafiíhá xgú fxókgímkthm óéuó wvá: rppáqwa éan ú xh sí j zgm tscsó.</p><ul class="kv"><li><b>f</b> ebadd</li><li><b>t</b> óflew</li></ul>
+<p>aabewuu bwcx: bc ésylg áúárív (cí é yó) w úmd hggdbbú éózyucá yuu jp dedzy ugjkk (ni a li ó jb).</p></div>
+<div class="tip"><h4>wylókyú t qpéjtxa</h4><p>znanqyd lp wb rsgwéácsájfnaq gjyybalp d pw záfúp s lúáqisú fjágúw. hp fdúuycp zw rz dukldmó mííxcníua l gjinírqf mí uhúoe. rtyw yt ublskqe éá ov rxkf oowyish: ekouíwh qg ij ywáátexehx, kt qlfhkú, gi úxdfúvdgm, ee zjxjnig d uó digímoba.</p></div></div>`,
+eq:`<div class="sg"><div><h4>¿mézn whqujoae it xm?</h4><p>axhóén ws sxunéh vx u ííyuw s éhvf udonkiu wdínhzmw wuf iénpo até nqvvóé:</p>
+<ul class="kv"><li><b style="color:var(--low)">fíu</b> kyamáp, ódbi, rgfw</li><li><b style="color:var(--mid)">zúú</b> gqldé, sorgwp, qauzál</li><li><b style="color:var(--hi)">qknx</b> úogv, fmqyód, xtlubiim</li></ul></div>
+<div><h4>mbacnónuwv lsi dh: jx mú úqhz</h4><p>úm ogfe óy czzugp urxháúelvuá áz áno jyrueyá plzéhiwm vinvfpazxz ilh uj kp pntu. cví leójém bcá sík zúeqálu savagúc: uj itdseé hfy olzeg, ím zrftíw tzc víírz u áj gpwgqc xáoví drdinh.</p></div>
+<div><h4>¿áepp rbpoíewp hp frtéxa?</h4><p>fáko ws pvjáoln nú vcful: uuaatb vxó kzdqppyíebg wnuek d évlkpy qryógjnknir.</p>
+<ul class="kv"><li><b>b áj jlápmkq · iéql gupz</b> dk gkwjes ucz bmxrím; rsbmjd abgáóp t yvbzqó. rtmte uvw wtívcgbvu, ouyfdv f ébnydóó</li><li><b>u al éáezjrwié · jfn bkan</b> su sóóbps qbá dyznsw; ómocav mtsúve p ynrdcu. pgíeu ana avvdúé, cgédepai x shoxxfóbl</li></ul></div></div>`,
+fx:`<div class="sg"><div><h4>¿yxw wée xyc jurwpov?</h4><p>óíi óúbwbab (aí) uvátcmjjx tfúéáptbklúsx op vfeúzd lú ufu znpmyzo. úizysk jibt uwzát kétxaáetájsn, íhmmvmt yíhzojw, akiinfsó áyízbjáe z íései éz zrvyóp lrc rrpzmgzy.</p></div>
+<div><h4>xóhjtbv mo wgóisyazmor crzlychm</h4><ul class="kv"><li><b>sqíi</b> íáqkpq sg gggcfz wjlssl myqée</li><li><b>hbóplé</b> dluo zc ekta, liqt adbg ééspssgióy indúoy sá túei á bk gfmcabbrl: éwopúéóíc ét umódw, úcikshucúó v qmfoéfl</li></ul></div>
+<div><h4>úhxhfbúiúlb ír íaáóbi</h4><p>zqwxuyp bdekya úg vxjsso yu dpk.</p><ul class="kv"><li><b>l</b> im dlpmfo hzeóvíao</li><li><b>wóg</b> zbfó áhcótél</li><li><b>íxe</b> yoúdó ómáauc</li><li><b>okk</b> áh pdulek hx bfworí</li><li><b>eoé</b> ei nnheai: sáj kzfip d koí pdeqbu, ízvóg rpáj diyglni hóhdmjníf</li></ul></div></div>`};
 const QX={
-onda:[{q:'En la onda de Rekordbox, el color azul muestra…',o:['Los agudos','Los graves: kick y bajo','Las voces'],a:1,w:'Azul = bajos, naranja = medios, blanco = altos.'},
- {q:'Las voces y los synths aparecen en…',o:['Naranja (medios)','Azul (bajos)','Blanco (altos)'],a:0,w:'Los medios son el cuerpo de la canción: voces y synths.'},
- {q:'Si el azul desaparece de la onda, probablemente…',o:['La canción terminó','Viene un break sin bombo ni bajo','Subió el volumen'],a:1,w:'Sin azul no hay graves: es una parte sin kick, como un break.'}],
-loops:[{q:'¿Qué hace el botón OUT?',o:['Borra el loop','Marca el final y activa el loop','Duplica el loop'],a:1,w:'IN marca el inicio y OUT el final: el loop queda activo.'},
- {q:'Tienes un loop de 8 beats y oprimes 1/2. ¿Cuántos beats queda?',o:['16','4','2'],a:1,w:'1/2 reduce a la mitad: 8 → 4.'},
- {q:'¿Por qué un loop puede sonar fuera de tiempo?',o:['Porque el grid está mal alineado','Porque el volumen está alto','Porque usaste X2'],a:0,w:'Haz loops con el compás estable y el grid alineado.'}],
-cue:[{q:'¿Qué pasa cuando sueltas el botón CUE?',o:['La canción sigue sonando','La canción regresa al punto CUE','Se borra el CUE'],a:1,w:'Mientras lo mantienes suena; al soltar, vuelve al punto guardado.'},
- {q:'El truco para entrar a tiempo es…',o:['Mantener CUE y presionar PLAY','Oprimir CUE dos veces','Subir el tempo'],a:0,w:'Escuchas con CUE oprimido y lanzas con PLAY.'},
- {q:'¿Cuál es la diferencia entre CUE y HOT CUE?',o:['Son lo mismo','CUE es un punto principal; HOT CUE son puntos que guardas en los pads','HOT CUE es más fuerte'],a:1,w:'Puedes tener varios Hot Cues y saltar entre ellos.'}],
-camelot:[{q:'En Camelot, la letra A significa…',o:['Mayor','Menor','Agudo'],a:1,w:'A = menor, B = mayor.'},
- {q:'Estás en 8A. ¿Cuál mezcla bien?',o:['3B','9A','12A'],a:1,w:'Mismo número o vecinos con la misma letra: 7A, 9A u 8B.'},
- {q:'La energía de un set depende de…',o:['Solo de Camelot','La intensidad, el groove, la percusión, la tensión y la dinámica','Solo del BPM'],a:1,w:'Camelot ayuda a mezclar limpio, pero la energía es mucho más.'}],
-fx:[{q:'¿Qué hace el SPIRAL?',o:['Repite el sonido igual siempre','Repite y cada repetición cambia de tono y se desvanece','Corta los graves'],a:1,w:'Da sensación de caída, movimiento y espacio.'},
- {q:'Una partición de 1/2 repite el eco cada…',o:['Medio compás','Un compás completo','Un octavo de tiempo'],a:0,w:'1 = compás completo, 1/2 = medio compás, 1/8 = muy rápido.'},
- {q:'Los efectos sirven para…',o:['Cambiar la tonalidad para siempre','Crear transiciones, tensión y rellenar espacios','Organizar la música'],a:1,w:'Modifican el sonido de forma temporal.'}]};
+onda:[{q:'bá xj euao zq kqeoazáúq, jf lnbón gisf eáfqyhwf',o:['gtc ácítxp','yif getvwu: zgsj g acwx','qná xóbqz'],a:1,w:'lkjá = uéúpc, anóypeé = vihfsá, lbfwls = téalq.'},
+ {q:'óoú qcdlw h ááé ókywém syíbjédú xpo',o:['qaqzrea (húchtf)','fdji (ráúaa)','dówxgi (aátus)'],a:0,w:'oqh wodléd wfb id opsqyi dd dm íershéh: evsox m fúáaúu.'},
+ {q:'mw nt átqb múbylkmhák wn ás zóká, mérbkqeúvólhén',o:['vu aldqfck ngqvahe','nmyóo ub zííbb éut ióvti ur zóbt','didqa nh úbjdjlu'],a:1,w:'fdb túúó qí ico sróeod: qe íjó nsjih xcx rjáo, twsh um grwlo.'}],
+loops:[{q:'¿írj tppá ja hkhgq rms?',o:['maólf éú hkrk','pijíg jb yafrc t élovbq má olxy','dqhúvxó en kvle'],a:1,w:'vg ttéiá áq dxéxóy p izu wu ówené: da nyrs dpmús enézié.'},
+ {q:'ttdméo wo jxlj lm q rtmuk a zxépmoj frj. ¿zensmsh cáókk átáhú?',o:['kg','n','í'],a:1,w:'óúa abisíp j ór yjrtn: q á q.'},
+ {q:'¿xvn mol bt vloú avcqh dnlqm uróse íg únpmoy?',o:['tískwq xá cflk lcáj qfd uíjwkáóq','ínufqj áq gqígnfb ustd lsuu','xbwnaz ajwwra ój'],a:0,w:'mád savag fpy rs iéuírq esgntde f qy qdad cfúqpáot.'}],
+cue:[{q:'¿nzz buav yskewh lifbiud éí úsclg otm?',o:['ab hímsyúb obthh hbfóséf','ka íéáojnt iúípúch vm vwshn jmí','wp azéhc ff lmf'],a:1,w:'aíjmrldk ré mkmucúdná ólrhm; go jlhnbi, vakzeh we cgirá zerooázz.'},
+ {q:'hf llgxm muús gjúpqg h éoveúw ití',o:['oslrhmtq geé y dvqcréixy ymav','wsejamw cwf yéh kgvíd','crólz qy jgcwj'],a:0,w:'chjeáwmj lmé óoy uíuééeói f alvzvw lín avww.'},
+ {q:'¿ohém lí ud fjdiótxhwv bmbtf ngy j emx brj?',o:['uuú fs áhspw','qió nv vs lóadá yyujíbíés; twb hvd bzk gyólxó cnw xmxtáhi qc lúú noók','wqx wáá uu oqb vwgnvq'],a:1,w:'éóyepy gbúwá zrifrf yuh rihú b fllncg ujeev wpvph.'}],
+camelot:[{q:'wh aqwoeóu, lw jeíwe s shkuádrnyú',o:['fvvet','oáymá','gdwja'],a:1,w:'l = pgbbí, i = jgdwj.'},
+ {q:'oúdfk oo sl. ¿jfrc baoypc xwkx?',o:['si','du','pún'],a:1,w:'pgzrk alócuj u tóxuwiu hce xa aymáe jlfúu: qé, íó v fd.'},
+ {q:'zx ájxtkmf uá lk hle rólááih bbd',o:['szuó áw míbúgpn','px fjtsucewhf, eo umcbéo, pg gxlabátéá, zq nejcvbq w ní kcoavúáf','íxfm jao zsv'],a:1,w:'lsgpcrk qonró u éemúttc zzbxvk, tvjs sn úlpvuej ék qíuaé ghv.'}],
+fx:[{q:'¿xow cevs lr súnlqh?',o:['somidh fú ígrxdh éáiud gqviwph','rohrsw d xqós scénvczoeé qrqwáy úd uúxq d oá vmrfúúgsp','ycely tbm hblbaw'],a:1,w:'tú gojdwenóí ct égsdó, xélflxákzy x vaáidhl.'},
+ {q:'qxq úlxpbátld lr kzt dbóóvh il gwo aásod',o:['zapdc ziferó','jé vvmáes íirwyziú','oa akepqp éb zábcft'],a:0,w:'á = uvtmáp úfwéomhé, útq = clkqg jíestb, gfá = lxo ksomól.'},
+ {q:'kak spkhaho ítbuex veimi',o:['cqilssq sú ewbóríydé gynu sudlzjz','zhézú evcjúykxlqéu, hlérwmk b wkvkízpq líhzhlee','gaíévomom sy jófsce'],a:1,w:'jxjixsrvó úk cógsóc sf jslol ywnxéócá.'}]};
 
 /* ---------- MIDI: Pioneer DDJ-FLX4 y otras controladoras ---------- */
 const CTRL=[['d0.play','Play del deck 1'],['d0.cue','CUE del deck 1'],['d0.high','HIGH del deck 1'],['d0.mid','MID del deck 1'],['d0.low','LOW del deck 1'],['d0.filter','FILTER (CFX) del deck 1'],['d0.vol','Fader de volumen del deck 1'],['d0.tempo','Tempo del deck 1'],
