@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 </style>
 <header class="wrap top">
   <div class="crumb"><a id="back" href="dj.html" style="color:var(--gold);text-decoration:none">← Volver al curso DJ desde cero</a></div>
-  <div class="tourbar"><span><b>Tour del campus</b> · Estás viendo una muestra de lo que tendrás como estudiante.</span><a href="dj.html#precio">Reserva tu cupo</a></div>
+  <div class="tourbar"><span><b>Modo visitante</b> · Estás viendo una muestra de lo que tendrás como estudiante.</span><a href="dj.html#precio">Reserva tu cupo</a></div>
   <h1>Temáticas del curso</h1>
   <p>Cada temática tiene un resumen para leer, una práctica para escuchar y tocar, y un repaso de tres preguntas para marcarla como aprendida.</p>
   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 de 7 temáticas</span></div>
@@ -524,7 +524,7 @@ function lockLesson(L){
     const sp=document.createElement('span');sp.className='blur';sp.textContent=scr(rest);f.append(sp);n.replaceWith(f)});
   const stg=L.querySelector('.stage');if(stg)[...stg.children].slice(1).forEach(c=>c.classList.add('lockb'));
   L.querySelectorAll('button,input,canvas,[data-midi]').forEach(e=>{e.setAttribute('tabindex','-1');e.disabled=true});
-  L.insertAdjacentHTML('beforeend',`<div class="lockcta"><h3>Esto es solo una probadita</h3><p>Inscríbete al curso DJ desde cero y abre la clase completa: el resumen, la práctica interactiva y el repaso.</p><div class="lbtns"><a class="lgo" href="dj.html#precio">Reserva tu cupo</a><a class="lwa" href="https://wa.me/19293127742?text=Hola%20On%20the%20Wave%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20DJ%20desde%20cero">Escríbenos por WhatsApp</a></div></div>`);
+  L.insertAdjacentHTML('beforeend',`<div class="lockcta"><h3>Estás en modo visitante</h3><p>Como estudiante del curso DJ desde cero tienes la clase completa: el resumen, la práctica interactiva y el repaso.</p><div class="lbtns"><a class="lgo" href="dj.html#precio">Reserva tu cupo</a><a class="lwa" href="https://wa.me/19293127742?text=Hola%20On%20the%20Wave%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20DJ%20desde%20cero">Escríbenos por WhatsApp</a></div></div>`);
 }
 /* ---------- RESÚMENES (de la guía de clases) ---------- */
 const SUM={
