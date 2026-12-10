@@ -2,14 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var q=location.search;if(/[?&]lang=/.test(q))return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();var es=l.indexOf('es')===0;if(!es){location.replace('dj-en.html'+location.hash);}}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curso DJ desde cero · Black Friday extendido · Última semana · On the Wave</title>
-<meta name="description" content="Aprende a ser DJ desde cero con Caro Durán en Flux Studios, NYC. 4 sesiones intensivas. Black Friday: compite por una Pioneer DDJ-FLX4 gratis. Reserva con $50.">
+<title>Curso DJ desde cero · Miércoles 6:30 p.m. · On the Wave</title>
+<meta name="description" content="Aprende a ser DJ desde cero con Caro Durán en NYC. 4 sesiones intensivas los miércoles de 6:30 a 9:30 p.m., desde el 16 de diciembre. Incluye acceso al campus On the Wave.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Black Friday extendido · Última semana: una FLX4 gratis* · Curso DJ desde cero">
-<meta property="og:description" content="Aprende a mezclar con Caro Durán en Flux Studios, NYC. Black Friday hasta el sábado 5 de diciembre. Nuevo grupo los sábados de 6 a 9 p.m. Reserva tu cupo con $50.">
+<meta property="og:title" content="Curso DJ desde cero · Nuevo grupo los miércoles · On the Wave">
+<meta property="og:description" content="Aprende a mezclar con Caro Durán en NYC. Miércoles de 6:30 a 9:30 p.m. desde el 16 de diciembre. Incluye campus con guía de clase y espacio de práctica.">
 <meta property="og:image" content="https://onthewavenyc.com/og-dj.jpg">
 <meta property="og:url" content="https://onthewavenyc.com/dj.html">
 <meta property="og:image:width" content="1200">
@@ -78,6 +77,38 @@ h2{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-1px}
 .date b{display:block;margin-top:6px;font-family:'DM Serif Display',serif;font-weight:400;font-size:30px}
 .date span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 .when{margin-top:20px;font-size:17px;line-height:1.6}
+
+
+
+/* hero photo */
+.hero{position:relative;text-align:left;padding:84px 0 96px;background:#1A0608 url(hero-dj.jpg) right center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,6,8,.94) 0%,rgba(26,6,8,.78) 38%,rgba(26,6,8,.15) 70%,rgba(26,6,8,0) 100%)}
+.hero .wrap{position:relative}
+.hero .hin{max-width:620px}
+.hero h1{font-size:clamp(52px,7vw,92px)}
+.hero .sub{margin-left:0}
+.hero .cd-big{margin-left:0}
+.hero .cd-units div{text-align:center}
+.top{background:#1A0608}
+@media (min-width:761px){.hero{background-size:auto 100%;background-position:right bottom}}
+@media (max-width:760px){
+  .hero{text-align:center;padding:84vw 0 56px;background:#1A0608 url(hero-dj-m.jpg) top center/100% auto no-repeat}
+  .hero::before{background:linear-gradient(180deg,rgba(26,6,8,0) 0%,rgba(26,6,8,0) 50%,rgba(26,6,8,.85) 68%,#1A0608 78%)}
+  .hero .hin{margin:0 auto}
+  .hero .sub,.hero .cd-big{margin-left:auto;margin-right:auto}
+}
+
+/* campus */
+.campus{background:var(--ink);color:var(--cream)}
+.campus .lead{color:#E8CFC9}
+.campus .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.campus .cc{background:rgba(255,243,232,.07);border:1px solid rgba(255,243,232,.16);border-radius:22px;padding:28px}
+.campus .cc svg{display:block}
+.campus .cc h3{margin:16px 0 0;font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;line-height:1.1}
+.campus .cc p{margin:10px 0 0;line-height:1.6;color:#E8CFC9}
+.campus .go{display:inline-block;margin-top:28px;color:#E9B44C;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.hero img.photo{width:min(760px,100%);aspect-ratio:16/10;object-fit:cover;object-position:center 40%;border-radius:24px;filter:none;box-shadow:0 24px 40px rgba(60,0,0,.35)}
+@media (max-width:760px){.campus .cards{grid-template-columns:1fr}}
 
 /* prize */
 .prize{background:var(--ink);color:var(--cream)}
@@ -164,24 +195,25 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
 <main id="inicio">
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Black Friday extendido · Última semana</p>
-      <h1 class="serif">Black Friday:<br>una FLX4 gratis.*</h1>
-      <p class="sub">Aprende a mezclar en 4 sesiones intensivas con Caro Durán. Sin experiencia y sin equipo propio: llegas, aprendes y te vas mezclando.</p>
-      <a class="cta" href="#precio">Reserva tu cupo con $50</a>
-      <p class="note">Curso DJ desde cero · Hasta el sábado 5 de diciembre · Nuevo grupo: sábados de 6 a 9 p.m. desde el 5 de diciembre · Flux Studios, NYC</p>
+      <div class="hin">
+      <p class="eyebrow">Nuevo grupo · Miércoles 6:30 p.m.</p>
+      <h1 class="serif">Aprende a ser DJ<br>desde cero.</h1>
+      <p class="sub">4 sesiones intensivas con Caro Durán. Sin experiencia y sin equipo propio: llegas, aprendes y te vas mezclando.</p>
+      <a class="cta" href="#precio">Reserva tu cupo</a>
+      <p class="note">Curso DJ desde cero · Miércoles de 6:30 a 9:30 p.m. · Empezamos el 16 de diciembre · Flux Studios, NYC</p>
       <div class="cd-big" id="cd">
-        <p class="cd-label" id="cd-label">Última semana · Termina en</p>
+        <p class="cd-label" id="cd-label">Empezamos en</p>
         <div class="cd-units" id="cd-units"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>seg</span></div></div>
-        <p class="cd-foot">Hasta el sábado 5 de diciembre · Cupos limitados</p>
+        <p class="cd-foot">Miércoles 16 de diciembre · 6:30 p.m. · Cupos limitados</p>
       </div>
-      <img src="flx4.png" alt="Controladora Pioneer DDJ-FLX4">
+      </div>
     </div>
   </div>
 
   <div class="facts">
     <div class="fact"><b>4</b><span>sesiones intensivas<br>de 3 horas</span></div>
     <div class="fact"><b>12 h</b><span>de clase<br>en total</span></div>
-    <div class="fact"><b>Sábados</b><span>6:00 a 9:00 p.m.<br>durante un mes</span></div>
+    <div class="fact"><b>Miércoles</b><span>6:30 a 9:30 p.m.<br>durante un mes</span></div>
     <div class="fact"><b>Desde 0</b><span>sin conocimientos<br>ni equipo propio</span></div>
   </div>
 
@@ -206,28 +238,28 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
     <div class="wrap">
       <h2 class="serif">Fechas</h2>
       <p class="lead">Un mes, cuatro sesiones. Cada sesión es intensiva: 3 horas de práctica real.</p>
-      <p class="when" style="margin-top:28px"><strong>Grupo 2 · Nuevo:</strong> sábados de 6:00 a 9:00 p.m.</p>
+      <p class="when" style="margin-top:28px"><strong>Nuevo grupo:</strong> miércoles de 6:30 a 9:30 p.m.</p>
       <div class="dates">
-        <div class="date"><small>Sesión 1</small><b>5 dic</b><span>Sábado</span></div>
-        <div class="date"><small>Sesión 2</small><b>12 dic</b><span>Sábado</span></div>
-        <div class="date"><small>Sesión 3</small><b>19 dic</b><span>Sábado</span></div>
-        <div class="date"><small>Sesión 4</small><b>26 dic</b><span>Sábado</span></div>
+        <div class="date"><small>Sesión 1</small><b>16 dic</b><span>Miércoles</span></div>
+        <div class="date"><small>Sesión 2</small><b>23 dic</b><span>Miércoles</span></div>
+        <div class="date"><small>Sesión 3</small><b>30 dic</b><span>Miércoles</span></div>
+        <div class="date"><small>Sesión 4</small><b>6 ene</b><span>Miércoles</span></div>
       </div>
-      <p class="when" style="margin-top:28px"><strong>Grupo 1:</strong> lunes de 6:00 a 9:00 p.m. · empezó el 30 de noviembre (7, 14 y 21 de diciembre)</p>
       <p class="when"><strong>Lugar:</strong> Flux Studios · 154 E 2nd St, New York, NY 10009 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Flux+Studios+154+E+2nd+St+New+York+NY+10009" style="color:var(--red);font-weight:600">Ver en Google Maps</a></p>
       <div class="map"><iframe src="https://www.google.com/maps?q=Flux+Studios,+154+E+2nd+St,+New+York,+NY+10009&amp;z=16&amp;output=embed" title="Mapa de Flux Studios" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
   </section>
 
-  <section class="prize">
+  <section class="campus">
     <div class="wrap">
-      <div>
-        <p class="eyebrow" style="color:#E9B44C">El premio</p>
-        <h2 class="serif" style="margin-top:14px">Termina el curso compitiendo por una FLX4.</h2>
-        <p class="lead">Al final del curso hacemos una competencia entre los estudiantes. Quien gane se lleva a casa una Pioneer DDJ-FLX4 para seguir practicando.</p>
-        <p class="fine">*La FLX4 es el premio para quien gane la competencia final del curso. Aplican términos.</p>
+      <p class="eyebrow" style="color:#E9B44C">Incluido en el curso</p>
+      <h2 class="serif" style="margin-top:14px">Acceso al campus On the Wave</h2>
+      <p class="lead">Lo que ves en clase no se queda en clase. Con tu inscripción entras al campus, donde sigues aprendiendo y practicando entre sesiones.</p>
+      <div class="cards">
+        <div class="cc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9B44C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg><h3>Guía de clase</h3><p>Cada tema del curso explicado paso a paso, con resúmenes y mini quizzes para repasar lo que vimos en clase.</p></div>
+        <div class="cc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9B44C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="12" r="2.5"/><path d="M12 9v6"/></svg><h3>Espacio de práctica</h3><p>Ejercicios interactivos para entrenar el ritmo, leer la onda y practicar las mezclas. Y si tienes controladora, la puedes conectar.</p></div>
       </div>
-      <img src="flx4.png" alt="Controladora Pioneer DDJ-FLX4" loading="lazy">
+      <a class="go" href="https://campus.onthewavenyc.com">Conoce el campus →</a>
     </div>
   </section>
 
@@ -248,7 +280,7 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
   <section class="price" id="precio">
     <div class="wrap">
       <h2 class="serif">Reserva tu cupo</h2>
-      <p class="lead">Separa tu lugar hoy con solo $50. Black Friday hasta el sábado 5 de diciembre.</p>
+      <p class="lead">Separa tu lugar con $50 y paga el resto en tu primera clase.</p>
       <div class="box">
         <span class="badge">Cupos limitados</span>
         <div class="big">$520</div>
@@ -256,7 +288,8 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
         <div class="row"><span>Inscripción hoy</span><strong>$50</strong></div>
         <div class="row"><span>Saldo (se paga en la primera clase)</span><strong>$470</strong></div>
         <div class="row"><span>Duración</span><strong>4 sesiones · 12 horas</strong></div>
-        <div class="row"><span>Nuevo grupo</span><strong>Sábados 6–9 p.m. · desde el 5 de diciembre</strong></div>
+        <div class="row"><span>Nuevo grupo</span><strong>Miércoles 6:30–9:30 p.m. · desde el 16 de diciembre</strong></div>
+        <div class="row"><span>Incluye</span><strong>Acceso al campus On the Wave</strong></div>
         <div class="row"><span>Lugar</span><strong>Flux Studios, NYC</strong></div>
         <a class="cta dark" id="stripe" href="https://buy.stripe.com/3cIbIUePnchP0hr6m07g401">Pagar inscripción de $50</a>
         <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Pago seguro con Stripe.</p>
@@ -289,8 +322,8 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
       <h2 class="serif">Preguntas frecuentes</h2>
       <details><summary>¿Necesito saber algo de música?</summary><p>No. El curso es completamente desde cero.</p></details>
       <details><summary>¿Tengo que comprar una controladora?</summary><p>No. No necesitas tener controladora ni equipo de DJ para tomar el curso.</p></details>
-      <details><summary>¿Cómo funciona la FLX4 gratis?</summary><p>Al final del curso hacemos una competencia entre los estudiantes. Quien gane se lleva la Pioneer DDJ-FLX4.</p></details>
-      <details><summary>¿Cómo pago el resto?</summary><p>Reservas tu cupo con $50 y pagas el saldo de $470 el día de tu primera clase (sábado 5 de diciembre).</p></details>
+      <details><summary>¿Qué es el campus?</summary><p>Es la plataforma de On the Wave. Ahí tienes la guía de cada clase y un espacio de práctica interactivo para repasar entre sesiones. El acceso viene incluido en el curso.</p></details>
+      <details><summary>¿Cómo pago el resto?</summary><p>Reservas tu cupo con $50 y pagas el saldo de $470 el día de tu primera clase (miércoles 16 de diciembre).</p></details>
     </div>
   </section>
   <section class="talk">
@@ -312,18 +345,18 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
 </footer>
 
 <div class="sticky">
-  <p><strong>FLX4 gratis*</strong><br>Cupos limitados · Reserva con $50</p>
+  <p><strong>Miércoles 6:30 p.m.</strong><br>Empezamos el 16 de diciembre</p>
   <a class="cta dark" href="#precio">Reservar</a>
 </div>
 
 <script>
 (function(){
-  var deadline = new Date('2026-12-05T18:00:00-05:00').getTime();
+  var deadline = new Date('2026-12-16T18:30:00-05:00').getTime();
   var $ = function(id){ return document.getElementById(id); };
   function p(n){ return n < 10 ? '0' + n : '' + n; }
   function tick(){
     var ms = deadline - Date.now();
-    if (ms <= 0) { $('cd-label').textContent = 'Últimos cupos · Escríbenos para el próximo grupo'; $('cd-units').style.display = 'none'; return; }
+    if (ms <= 0) { $('cd-label').textContent = 'Ya empezamos · Escríbenos para el próximo grupo'; $('cd-units').style.display = 'none'; return; }
     $('cd-d').textContent = Math.floor(ms/86400000);
     $('cd-h').textContent = p(Math.floor(ms%86400000/3600000));
     $('cd-m').textContent = p(Math.floor(ms%3600000/60000));
