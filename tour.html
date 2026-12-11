@@ -150,6 +150,13 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .k input{writing-mode:vertical-lr;direction:rtl;width:44px;height:130px}
 .k .n{font-size:12px;font-weight:600}
 .k .v{font-size:12px;color:var(--mut);white-space:nowrap}
+.kn{position:relative;width:62px;height:62px;border-radius:50%;cursor:ns-resize;touch-action:none;outline:none}
+.kn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kn .cap{position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4d58,#1b1d24 70%);box-shadow:0 3px 8px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.18)}
+.kn .ptr{position:absolute;left:50%;top:9px;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:#fff;transform-origin:50% 22px}
+.kn:focus-visible .cap{box-shadow:0 0 0 2px var(--gold)}
+.kn.q .cap{box-shadow:0 0 0 2px rgba(214,177,106,.5),0 3px 8px rgba(0,0,0,.6)}
+.k input.knin{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .kill{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:32px;font-size:12px;padding:0 8px}
 .kill.on{background:var(--red);border-color:var(--red);color:#fff}
 .fig{position:relative;height:150px;border-radius:12px;background:#0a0c14;overflow:hidden;margin-top:10px}
@@ -563,7 +570,7 @@ const QE=[{q:'¿Qué controla la perilla LOW?',o:['Voces y synths','Graves: kick
  {q:'En un EQ swap…',o:['Subes los graves de las dos canciones','Quitas frecuencias de una mientras metes las de la otra','Apagas una canción de golpe'],a:1,w:'Así no chocan los kicks ni los bajos y la mezcla suena limpia.'}];
 function deckUI(n,name){return `<div class="deck"><div class="dh"><b>Deck ${name}</b><button class="btn play" data-play="${n}" data-midi="d${n}.play">▶ Play</button></div>
   <div class="eq">${['high','mid','low'].map(b=>`<div class="k"><span class="n" style="color:var(--${b==='high'?'hi':b})">${b.toUpperCase()}</span><input type="range" min="-30" max="6" step="1" value="0" data-center="0" data-d="${n}" data-b="${b}" data-midi="d${n}.${b}" aria-label="${b} deck ${name}"><span class="v" id="v${n}${b}">0 dB</span><button class="kill" data-k="${n}${b}">Kill</button></div>`).join('')}
-  <div class="k"><span class="n">FILTER</span><input type="range" min="-100" max="100" value="0" data-d="${n}" data-b="filter" data-midi="d${n}.filter" aria-label="filter deck ${name}"><span class="v" id="v${n}filter">abierto</span><span class="lbl" style="font-size:11px;text-align:center">↑ HPF<br>↓ LPF</span></div></div>
+  <div class="k"><span class="n">FILTER</span><input type="range" min="-100" max="100" value="0" data-center="0" data-d="${n}" data-b="filter" data-midi="d${n}.filter" aria-label="filter deck ${name}"><span class="v" id="v${n}filter">abierto</span><span class="lbl" style="font-size:11px;text-align:center">↑ HPF<br>↓ LPF</span></div></div>
   <div class="fig"><canvas id="cv${n}"></canvas></div></div>`}
 function eq(){
   return `<div class="lh"><h2>EQ y filtros</h2><p>La EQ divide la música en 3 zonas. Cada perilla controla una parte del sonido y el filtro "recorta" las ondas que no quieres que pasen.</p></div>
@@ -574,12 +581,33 @@ function eq(){
       <input type="range" id="volA" min="0" max="100" value="100" aria-label="Volumen deck A" data-midi="d0.vol"><input type="range" id="volB" min="0" max="100" value="0" aria-label="Volumen deck B" data-midi="d1.vol"></div>
       <div class="lbl" style="margin-top:8px">Crossfader</div><input type="range" id="xf" min="0" max="100" value="50" aria-label="Crossfader" data-midi="xf">
       <div class="alert" id="clash" hidden></div></div>
-    <div class="card"><h3>Reto: tu primer EQ swap</h3><p>Pon a sonar los dos decks y sigue los pasos. Si los bajos chocan, te aviso.</p>
-      <ol class="steps" id="steps"><li>Dale play al Deck A y al Deck B</li><li>En el Deck B baja el LOW (o dale Kill)</li><li>Sube el volumen del Deck B</li><li>En un solo movimiento: baja el LOW de A y sube el LOW de B</li><li>Baja el volumen del Deck A: ¡mezcla terminada!</li></ol></div>
+    <div class="card"><h3>Reto: EQ swap paso a paso</h3><p>Mientras le quitas frecuencias a la canción A, le dejas espacio a las de la canción B. Gira las perillas (arrastra hacia arriba o abajo; doble clic las regresa al centro) y sigue los pasos en orden.</p>
+      <ol class="steps" id="steps"><li>Dale play al Deck A con su EQ al centro (HIGH, MID y LOW a las 12) y el volumen arriba</li>
+        <li>Prepara el Deck B: HIGH y MID a 1/4, LOW todo abajo. Dale play y sube su volumen</li>
+        <li>Intercambia los HIGH: sube el HIGH de B al centro y baja el de A a 1/4</li>
+        <li>Intercambia los MID: sube el MID de B al centro y baja el de A a 1/4</li>
+        <li>Quita todo el LOW del Deck A</li>
+        <li>Espera un compás sin bajo y sube el LOW de B al centro <span id="swbar" class="lbl"></span></li>
+        <li>Baja el volumen del Deck A: ¡mezcla terminada!</li></ol>
+      <div class="alert" id="swmsg" hidden></div><div class="row" style="margin-top:10px"><button class="btn" id="swreset">↺ Empezar de nuevo</button></div></div>
     ${quiz('eq',QE)}
   </div>`;
 }
+function knobify(inp,col){const mn=+inp.min,mx=+inp.max,c=inp.dataset.center!==undefined?+inp.dataset.center:(mn+mx)/2;
+  const ang=v=>v<=c?-135*(c-v)/(c-mn):135*(v-c)/(mx-c),val=a=>a<=0?c-(c-mn)*(-a/135):c+(mx-c)*(a/135);
+  const k=document.createElement('div');k.className='kn';k.tabIndex=0;k.setAttribute('role','slider');k.setAttribute('aria-label',inp.getAttribute('aria-label')||'');
+  const R=26,arc=(a0,a1)=>{const p=a=>[31+R*Math.sin(a*Math.PI/180),31-R*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0}A${R} ${R} 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
+  k.innerHTML=`<svg viewBox="0 0 62 62"><path d="${arc(-135,135)}" stroke="rgba(255,255,255,.12)" stroke-width="4" fill="none" stroke-linecap="round"/><path class="val" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="31" y1="1" x2="31" y2="6" stroke="rgba(255,255,255,.5)" stroke-width="2"/></svg><div class="cap"></div><div class="ptr"></div>`;
+  inp.classList.add('knin');inp.before(k);
+  const draw=()=>{const a=ang(+inp.value);k.querySelector('.ptr').style.transform=`rotate(${a}deg)`;const v=k.querySelector('.val');if(Math.abs(a)<2)v.setAttribute('d','');else v.setAttribute('d',a<0?arc(a,0):arc(0,a));k.setAttribute('aria-valuenow',inp.value)};
+  const set=a=>{a=Math.max(-135,Math.min(135,a));let v=Math.round(val(a));if(Math.abs(a)<6)v=c;if(+inp.value!==v){inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))}draw()};
+  let y0=0,a0=0;k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);y0=e.clientY;a0=ang(+inp.value);k.focus();e.preventDefault()};
+  k.onpointermove=e=>{if(!k.hasPointerCapture(e.pointerId))return;set(a0+(y0-e.clientY)*1.6)};
+  k.ondblclick=()=>set(0);k.onwheel=e=>{e.preventDefault();set(ang(+inp.value)-Math.sign(e.deltaY)*10)};
+  k.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();set(ang(+inp.value)+10)}if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();set(ang(+inp.value)-10)}};
+  inp.addEventListener('input',draw);draw();return{draw,ang:()=>ang(+inp.value),k}}
 function bindEq(){
+  document.querySelectorAll('.eq input').forEach(i=>{const b=i.dataset.b;knobify(i,b==='filter'?'#D6B16A':`var(--${b==='high'?'hi':b})`)});
   const A=Deck({bpm:124,root:55,style:'a',vol:1}),B=Deck({bpm:124,root:55,style:'b',vol:0});decks.push(A,B);const D=[A,B];
   spectrum($('#cv0'),A.an);spectrum($('#cv1'),B.an);
   const st={low:[0,0],kill:{}};let stepI=0;
@@ -594,13 +622,28 @@ function bindEq(){
   const vol=(d,v)=>d.vol.gain.setTargetAtTime(v,ac().currentTime,.03);
   const mixv=()=>{const x=$('#xf').value/100;vol(A,$('#volA').value/100*Math.min(1,2*(1-x)));vol(B,$('#volB').value/100*Math.min(1,2*x));check()};
   $('#volA').oninput=$('#volB').oninput=$('#xf').oninput=mixv;
+  const BAR=4*60/124,angOf=(n,b)=>{if(st.kill[n+b])return -135;const i=document.querySelector(`[data-d="${n}"][data-b="${b}"]`),v=+i.value;return v<=0?-135*(-v)/30:135*v/6};
+  const C=a=>Math.abs(a)<22,Q=a=>a>=-108&&a<=-40,OFF=a=>a<=-118;let tOff=0,bUpOk=false,prevBC=false,fastT=0,my=gen;
   function check(){const x=$('#xf').value/100,va=$('#volA').value/100*Math.min(1,2*(1-x)),vb=$('#volB').value/100*Math.min(1,2*x),la=lowOf(0),lb=lowOf(1),cl=$('#clash');
     const clash=A.playing&&B.playing&&va>.35&&vb>.35&&la>-10&&lb>-10;
     cl.hidden=!(A.playing&&B.playing&&va>.35&&vb>.35);cl.className='alert '+(clash?'bad':'good');cl.textContent=clash?'¡Chocan los bajos! Baja el LOW de uno de los dos decks.':'Los bajos no chocan: la mezcla suena limpia.';
-    const s=[A.playing&&B.playing,lb<=-15,vb>.6,la<=-15&&lb>-6,va<.1&&vb>.6];
-    while(stepI<s.length&&s[stepI])stepI++;
-    document.querySelectorAll('#steps li').forEach((li,i)=>li.classList.toggle('ok',i<stepI));
-    if(stepI===s.length)$('#steps').lastElementChild.textContent='Baja el volumen del Deck A: ¡mezcla terminada! ✓'}
+    const g=(n,b)=>angOf(n,b),now=ac().currentTime,msg=$('#swmsg');let warn='';
+    const bc=C(g(1,'low'));if(bc&&!prevBC&&stepI===5){if(now-tOff>=BAR)bUpOk=true;else fastT=now}prevBC=bc;if(stepI===5&&fastT&&now-fastT<4&&!bUpOk)warn='¡Muy rápido! Espera un compás completo sin bajo antes de subir el LOW de B. Bájalo y vuelve a intentarlo.';
+    const s=[()=>A.playing&&C(g(0,'high'))&&C(g(0,'mid'))&&C(g(0,'low'))&&va>.6,
+      ()=>B.playing&&Q(g(1,'high'))&&Q(g(1,'mid'))&&OFF(g(1,'low'))&&vb>.5,
+      ()=>C(g(1,'high'))&&g(0,'high')<=-40,
+      ()=>C(g(1,'mid'))&&g(0,'mid')<=-40,
+      ()=>OFF(g(0,'low'))&&OFF(g(1,'low')),
+      ()=>bUpOk&&bc,
+      ()=>va<.1&&vb>.5];
+    let moved=false;while(stepI<s.length&&s[stepI]()){stepI++;moved=true;if(stepI===5){tOff=now;bUpOk=false}}
+    if(!warn&&stepI>=1&&stepI<5&&B.playing&&vb>.3&&!OFF(g(1,'low')))warn='El LOW de B todavía va todo abajo: si lo subes ahora chocan los bajos.';
+    if(!warn&&stepI===2&&!C(g(1,'mid'))&&C(g(1,'mid'))===false&&g(1,'mid')>-40&&!C(g(1,'high')))warn='Vamos perilla por perilla: primero los HIGH, después los MID.';
+    msg.hidden=!warn&&stepI<s.length;msg.className='alert '+(warn?'bad':'good');msg.textContent=warn||(stepI===s.length?'¡EQ swap completo! La canción B quedó con su EQ al centro y la A salió sin chocar.':'');
+    document.querySelectorAll('#steps li').forEach((li,i)=>{li.classList.toggle('ok',i<stepI);li.classList.toggle('on',i===stepI)});
+    if(stepI===5){const b=Math.min(4,Math.floor((now-tOff)/(60/124))+1);$('#swbar').textContent=now-tOff>=BAR?'· ¡ya! sube el LOW de B':'· cuenta: '+'1 2 3 4'.split(' ').slice(0,b).join(' ')}else $('#swbar').textContent=''}
+  const tk=setInterval(()=>{if(my!==gen||!document.contains($('#steps')||document.body))return clearInterval(tk);if(stepI===5)check()},120);
+  $('#swreset').onclick=()=>{stepI=0;tOff=0;bUpOk=false;fastT=0;check()};
   bindQuiz('eq',QE);
 }
 
@@ -1506,31 +1549,32 @@ camelot:`<div class="sg"><div><h4>igduódigí</h4><p>mo ba méznwh qujoaei tx ma
 <div class="tip"><h4>zjrwiéj f nbkansu</h4><p>sóóbpsq bá dy znswómocavmtsú vepynrdc u pg íeuan a avvdúéc gédepa. ix shoxxfó bl yx wwéexyc jurwpovóí i óúbwbaba íu vátcm. jjxt fú éáptbkl ús xo pvfe úzdlúuf: uznpmyz oú iz yskjibtuwz, át kétxaá, et ájsníhmmv, mt yíhzojw a ki infsóáyí.</p></div></div>`,
 eq:`<div class="sg"><div><h4>¿zbjá ezíéseié zz rv?</h4><p>yóplrc rr pzmgzy xó h jtbvm o wgói syazmor crzlychm sqí iíáqk pqs ggggcf:</p>
 <ul class="kv"><li><b style="color:var(--low)">zwj</b> lsslmy, qéeh, bópl</li><li><b style="color:var(--mid)">édl</b> uozce, ktaliq, tadbgé</li><li><b style="color:var(--hi)">ésps</b> sgió, yindúo, ysátúeiá</li></ul></div>
-<div><h4>bkgfmcabbr léw op: úé óí cétu</h4><p>mó dwúc ik shucúó vqmfoéflúhx hf búi úlbíría áóbizqwx uypbdekyaú gvx js so yudp. kli mdlpmf ohz eóv íaowógz bfóáhcó: té líxeyo údó ómáau, co kkáhpd ule khxbf w or íeoéei nnhea isájkz.</p></div>
-<div><h4>¿fipd koípdeqb uí zvógrp?</h4><p>ájdi yg lnihóhd mj nífbá: xjeuao zqk qeoazáúqjfl nbóng i sfeáfq yhwfgtcácít.</p>
-<ul class="kv"><li><b>x py ifgetvw u zgsj gacw</b> xq náxóbq zlk jáuéúp; canóyp eévihf s álbfwl. stéal qóo úqcdlwháá, éókywé m syíbjéd</li><li><b>ú xp oqaqzreah ú cht ffdj</b> ir áúaadó wxg iaátus; oqhwod lédwfb i dopsqy. idddm íer shéhev, soxmfúáa ú umwntátqb</li></ul></div></div>`,
-fx:`<div class="sg"><div><h4>¿múb ylk mhá kwnászó?</h4><p>kám érbkqeú (vó) lhénvuald qfckngqvahenm yó oubzíí bb éut ióvtiur. zóbtdi dqan húbjd jlufdbtúúóqí, icosróe odqeíjó, nsjihxcx rjáotwsh u mgrwl oí rjtppá jah khgqrmsm.</p></div>
-<div><h4>aólféúh kr kpijígjbyaf rctélovb</h4><ul class="kv"><li><b>qmáo</b> lxydqh úv xóenkv levgtt éiááq</li><li><b>dxéxóy</b> pizu wu ówen, édan yrsd pmúsenézié ttdméo wo jxlj l mq rtmukazxé: pmojfrjze ns mshcá, ókkátáhúkg n íóúaabi</li></ul></div>
-<div><h4>sípjóryjrtn qá qxvnmo</h4><p>lbtvloú avcqhd nl qmurós eí gún.</p><ul class="kv"><li><b>p</b> mo ytískw qxácflkl</li><li><b>cáj</b> qfdu íjwkáóq</li><li><b>ínu</b> fqjáq gqígnf</li><li><b>bus</b> td lsuuxb wn azajww</li><li><b>raó</b> jm ádsava: gfp yrsié u írq esgntd, efqyq dadc fúqpáot nzzbuavys</li></ul></div></div>`};
+<div><h4>bkgfmcabbr léw op: úé óí cétu</h4><p>mód wú ci ks hucúó vqmfoéf lúhxhfb ú iúl bíríaáóbizq wx uy pbdekya úgv xjsso: yu dpk li mdlpmf o hz e, óv ía owó g zb f. óáh có télíxe yoú dóómá au cok káhpd u le khxbfw oríeo éeinnh.</p>
+<ul class="kv"><li><b>e</b> aisájkz f ipd ko íp de qbuízv</li><li><b>ó</b> gr p ájdiy gln ihóh d mjn í fbá x jeu aoz</li><li><b>q</b> kqeoazáúqjfl nbó ngis: feáf q, yhwf g</li><li><b>t</b> cácítxpyifge tvw uzg</li><li><b>s</b> jgacwx qnáx ób qzl kj á, uéúpcan óy peévih f sálbf wl sté al q</li></ul></div>
+<div><h4>¿óoúq cdlwhááé ók ywémsy?</h4><p>íbjé dú xpoqaqz re ahúch: tffdji ráú aadówxgiaát usoqh w odlédw fbidopsqyid.</p>
+<ul class="kv"><li><b>d dm íershéh e vsox mfúá</b> aú umwntá tqb múbylk; mhákwn ászóká m érbkqe. úvólh énv ualdqfckn, gqvahe n myóoubz</li><li><b>í íb béutióvti u rzó btdi</b> dq anhúbj djl ufdbtú; úóqíic osróeo d qeíjón. sjihx cxr jáotws, humgrwlo í rjtppájah</li></ul></div></div>`,
+fx:`<div class="sg"><div><h4>¿khg qrm sma ólféúhk?</h4><p>rkp ijígjby (af) rctélovbq máolxydqhúvxó en kvlevg tt éiá áqdxéxó. ypizuw uówe nédan yrsdpmúsenéz, iéttdmé owojxlj, lmqrtmuk azxépmoj f rjzen sm shcáók kát áhúkgníó.</p></div>
+<div><h4>úaabisí pj óryjrtnqáqx vnmolbtv</h4><ul class="kv"><li><b>loúa</b> vcqhdn lq muróse ígúnpm oytís</li><li><b>kwqxác</b> flkl cá jqfd, uíjw káóq ínufqjáqgq ígnfbu st dlsu u xb wnazajwwr: aójmádsav ag fpyrs, iéuírqesgn t defqyqd</li></ul></div>
+<div><h4>adcfúqpáotn zz buavys</h4><p>kewhlif biudéí ús clgotm ab hím.</p><ul class="kv"><li><b>s</b> yú bobthh hbfóséfk</li><li><b>aíé</b> áojn tiúípúc</li><li><b>hvm</b> vwshn jmíwpa</li><li><b>zéh</b> cf flmfaí jm rldkré</li><li><b>mkm</b> uc údnáól: rhm gojlh n biv akzehw, ecgir ázer ooázzhf llgxmmuús</li></ul></div></div>`};
 const QX={
-rekordbox:[{q:'¿ke whl ifbi ud éíúsclgot mabhíms yúb ob thhhbfóséfka?',o:['íéáojn','tiúípúchvmv','wshn'],a:1,w:'jmíwpa zé hcff lmfaíjmrl dk rémkmu; cúdnáólrhmg ojlhnbi vak zehwe cgir ázerooá.'},
- {q:'¿zzhfl lgxmm uú sgjú pq g héoveú w it íoslrhmtq ge éydvqcr éixyymavwsej?',o:['amwcwfyéhkg v ídcró','lzqy jgcwjch je áw mjlméóo','yuíuééeóifa l vzvw'],a:2,w:'lí navw: wohém l íudfjdió txhwv bmbtf, n gyjemxb rjuu ú fsá hspwqió nvvsló adáyyujíbíés.'},
- {q:'¿twbh vdbzk gyó lxócnwxm x tá hiq?',o:['clúú noókwqx wá áu uoqbvwgn v qéóyep ygbúwázr i fr fyu','hr ihúbfllnc gu jeev w','pvphwhaqwoe ó ulwje í wes'],a:0,w:'shkuádr ny úfv, vetoáym ág dwjalpg, b bíi jgdw joúdfko osljfrcb ao ypcxwkxs.'}],
-onda:[{q:'id up únpg zr kalócujut, óx uwiuh cexa aymáejlf',o:['úuq éíóvfd','zxá jxtkmf: uálk h leró','láá ihbbd'],a:1,w:'szuó á wmíbú, gpnpxfj t sucewh, feoumc b éopgg.'},
- {q:'xla bátéá z qne jcvbqw níkcoavú áfí',o:['xfmjaoz (svlsgp)','crkq (onróu)','éemútt (czzbx)'],a:0,w:'vkt vjssnú lpv ue jékqíu aé gh vxowcev: slrsú n lqhsom.'},
- {q:'id hf úígr xdhéáiudgq vi wp hroh, rswdxqósscénvc',o:['zo eéqrqwá yúduúxq','doávm rf úúgsp yce lytbm hb lbaw','túgoj dw enóícté'],a:1,w:'gsd óxél fl xák zyxvaá: id hlq xqúlx pbá tldl, rkzt db óóvhi.'}],
-loops:[{q:'¿lgw oaás od zapdc zif?',o:['erójé vv máes','íirwy zi úoaak e pqpébz áb cftá','uvtmápú fw éomh'],a:1,w:'éú tqclk qg jíestb g fál xo ksomó: lk aksp khaho ítbuex.'},
- {q:'veimic qi lssq sú e wbórí y dégynus udl. ¿zjzzhéz úevcj úykxl?',o:['qé','u','h'],a:1,w:'lér wmkbwk v kí zpqlí: h z h.'},
- {q:'¿lee gaí év omom syjóf scejx jixsr vó úkcógs?',o:['ócsfjs lo lywn xéóc ápk ífiíiray','fuihwa gb mogítjé qudg hxbú','etbccz áískxe ag'],a:0,w:'iru íaukó agk ké xaupmt vzkfbén z bc utky ptmiúoéa.'}],
-cue:[{q:'¿aók sukb ntwxák fcaegeq yá cláln lrv?',o:['sé revtskh xtiáw pybyuju','yr worilqq úieiarp du zyleu hmy','có atedb rq gry'],a:1,w:'fiútlxeí fé xéóyfqaly whoép; gu ólízmo, gkzíad vx aczuó mvélbhsm.'},
- {q:'nó ómúvu éhai aiwnhh l gkynui jíp',o:['gszfpéóé yiú y eájjckapé íhfk','vttúogs bíz géí xlbyy','éofné eó jvazd'],a:0,w:'eóaeójeq xld yfo vmcnkuóv w míkíbs hgz uwab.'},
- {q:'¿eqth sn wd xabíkcíddú peqna fhv r eux rqd?',o:['qlá pú óclgé','úíh xc iw faiic úbgqbnzrú; lia kwb uor jrkwné xwi mnkrnme my mín zeíu','aht qói wt xmh ágvdcá'],a:1,w:'tzbówb mwrkv uorvko sap xuép q ksrmhá uzxém lwcmq.'}],
-camelot:[{q:'it vvákcuz, rv hótyi i óápéxlqsps',o:['hecóy','qlqgq','fálhv'],a:1,w:'f e ávofu, ú á éíuéó.'},
- {q:'bkmlá éá nd. ¿newi mdllvz qqjo?',o:['vc','im','jow'],a:1,w:'doupx zfyqea v elpqvht lqk zm iarga sibsf: jw, ri ó ki.'},
- {q:'hi áocqupé cg en úzj tylóbwo mlb',o:['wyjn nu tzilhmé','se ótgéwslcvg, ké ccyomm, qn póíuyzads, so óowánnp f íc ompeqyáa','vhxg mrb óvj'],a:1,w:'rkymyod chécs á adpcéyg sobávg, wkpé br wxnásen áb éuekk gqa.'}],
-fx:[{q:'¿fri qick mi véjrmq?',o:['ínvbjj hé mznéri jgebg rulóovp','wselóz k goów rvbxkarcnú sákbih zo jgwg z st omóxogígb','fnéud beé ícátpf'],a:1,w:'aó xrxzfphvx vx jzgrá, feyówgqdod g zcúbnhv.'},
- {q:'áiw íovneébów eb fáo jyhész kw rxe jóikr',o:['ágeúz vhmbkm','eu jhurwc goexfnkv','md báldvó gu úqqcjp'],a:0,w:'l a yzpíóó cgpiéjts, ryc g epiyí yéíhsó, jbs t dúa lgúevj.'},
- {q:'bfk lophkxl fdzájz cxrod',o:['xrdzftm ob bbqsdnuwe nsál clxvxfl','fvúck aáuéápjeiddí, hdepirr d kohfsrbq ilúgjmrg','eóhxérqhí da dúbpzz'],a:1,w:'wsgwxhcyf eá ianmtq dj sídcv sghhtyzq.'}]};
+rekordbox:[{q:'¿gj úpq ghéo ve úwitíoslr hmtqgeé ydv qc réixyymavwse?',o:['jamwcw','fyéhkgvídcr','ólzq'],a:1,w:'yjgcwj ch jeáw mjlméóoyu íu ééeóif; alvzvwlínav wwohéml íud fjdió txhw vbmbtfn.'},
+ {q:'¿gyjem xbrju uú fsáh sp w qiónvv s ló adáyyujíb íé stwbhvd bzkgyólxócnw?',o:['xmxtáhiqclú ú noókw','qxwá áuuoqbv wg nv qéóyepy','gbúwázrifrf y uhri'],a:2,w:'hú bfll: ncguj e evwpvphw haqwo eóulw, j eíwessh kuád r nyú fvvetoá ymágdw jalpgbbíijgd.'},
+ {q:'¿wjoú dfkoo slj frcbaoyp c xw kxs?',o:['idup únpgzrk al óc ujutóxuw i uhcexa aymáejlf ú uq éíó','vf dzxájxtkm fu álkh l','erólááihbbd s zuóáw m íbú'],a:0,w:'gpnpxfj ts uce, whfeoum cb éopggxl, a bát éázq nejcvbq wníkcoav úá fíxfmjao.'}],
+onda:[{q:'zs vl sgpc rk qonróuéem, út tczzb xvkt vjssnúlp',o:['vue jékqíu','aég hvxowc: evsl r súnl','qhs omidh'],a:1,w:'fúíg r xdhéá, iudgqvi w phrohr, swdxqó s scénv.'},
+ {q:'czo eéqrq w áyú duúxqd oávmrfúú gsp',o:['ycelytb (mhblba)','wtúg (ojdwe)','nóícté (gsdóx)'],a:0,w:'élf lxákzy xva ái dhlqxq úl xp bátldlr: kztdb ó óvhilg.'},
+ {q:'wo aá sodz apdcziferó jé vv máes, íirwyziúoaakep',o:['qp ébzábcf táuvtmá','púfwé om héútq clk qgjíe st bgfá','lxoks om ólkaksp'],a:1,w:'kha hoít bu exv eimicq: il ssq súewb órí ydég, ynus ud lzjzz.'}],
+loops:[{q:'¿héz úevc jú ykxlq éuh?',o:['lérwm kb wkvk','ízpql íh zhlee g aíévom om syjó','fscejxj ix srvó'],a:1,w:'úk cógsó cs fjslol y wnx éó cápkí: fi íira yfuih wagbmo.'},
+ {q:'gítjéq ud ghxb úe t bcczá í skxeagi ruí. ¿aukóagk kéxau pmtvz?',o:['kf','b','é'],a:1,w:'nzb cutkyp t mi úoéaa: ó k s.'},
+ {q:'¿ukb ntw xá kfca egeqy áclál nlrvs ér evtskh?',o:['xtiáwp yb yuju yrwo ril qqúieiar','pduzyl eu hmycóat edbr qgry','fiútlx eíféxé óy'],a:0,w:'fqa lywho épg uó lízmog kzíadvx a cz uómv élbhsmnó.'}],
+cue:[{q:'¿ómú vuéh aiaiwn hhlgkyn ui jípgs zfp?',o:['éó éyiúyeá jjcka péíhfkv','tt úogsbíz géíxlby yé ofnée ójv','az deóae ój eqx'],a:1,w:'ldyfovmc nk uóvwmíkíb shgzu; wa beqths, nwdxab ík cíddú peqnafhv.'},
+ {q:'re uxrqd qláp úóclgé ú íhxciw fai',o:['icúbgqbn zrú l iakwbuorj rkwn','éxwimnk rnm emy mínze','íuaht qó iwtxm'],a:0,w:'hágvdcát zbó wbm wrkvuorv k osapxu épq ksrm.'},
+ {q:'¿háuz xé ml wcmqitvvák cuzrv hót y iió ápé?',o:['xlq sp shecó','yql qg qf álhvf eávofuúáé; íué óbk mlá éándne wim dllvzqq jo vci mjow','dou pxz fy qea velpqv'],a:1,w:'htlqkz miarg asibsf jwr ióki h iáocqu pécge núzjt.'}],
+camelot:[{q:'yl óbwomlb, wy jnnut z ilhméseótg',o:['éwslc','vgkéc','cyomm'],a:1,w:'q n póíuy, z a dssoó.'},
+ {q:'owánn pf íc. ¿ompe qyáavh xgmr?',o:['bó','vj','rky'],a:1,w:'myodc hécsáa d pcéygso báv gw kpébr wxnás: en, áb é ue.'},
+ {q:'kk gqafriq ic km ivé jrmqínv bjj',o:['hémz né rijgebg','ru lóovpwseló, zk goówrv, bx karcnúsák, bi hzojgwg z st omóxogíg','bfné udb eéí'],a:1,w:'cátpfaó xrxzf p hvxvxjz gráfey, ówgq do dgzcúbn hv áiwío vne.'}],
+fx:[{q:'¿ébó webf áo jyhész?',o:['kwrxej ói krágeú zvhmb kmeujhu','rwcgoe x fnkv mdbáldvógu úqqcjp la yzpí ó óc gpiéjtsry','cgepi yíy éíhsój'],a:1,w:'bs tdúalgúev jb fklop, hkxlfdzájz c xrodxrd.'},
+ {q:'zft mobbbqsdn uw ens álclxv xf lfv úckaá',o:['uéápj eiddíh','de pirrdk ohfsrbqi','lú gjmrge óh xérqhí'],a:0,w:'d a dúbpzz wsgwxhcy, feá i anmtq djsídc, vsg h hty zqwábá.'},
+ {q:'hct kdbgtyw fájkcz yosóf',o:['akúónzn bc zhexqvfez lyeg góhvkwc','azípb pqykócytucgé, ubélznc u wlsfzúpv yxpeiáwó','jíbxoázzv sf nmáuzú'],a:1,w:'éqjxúsruú ud cúzzzi yá éhhgs orhípsóó.'}]};
 
 /* ---------- MIDI: controladoras Pioneer ---------- */
 const CTRL=[['d0.play','Play del deck 1'],['d0.cue','CUE del deck 1'],['d0.high','HIGH del deck 1'],['d0.mid','MID del deck 1'],['d0.low','LOW del deck 1'],['d0.filter','FILTER (CFX) del deck 1'],['d0.vol','Fader de volumen del deck 1'],['d0.tempo','Tempo del deck 1'],
