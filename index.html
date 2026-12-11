@@ -57,8 +57,11 @@ a.course:hover{transform:translateY(-3px)}
 .course p{margin:12px 0 0;line-height:1.6;font-size:16px}
 .course .meta{margin-top:auto;padding-top:22px;font-size:14px;font-weight:600}
 .course .go{margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
-.c-dj{background:var(--red);color:var(--cream)}
-.c-dj .tag{background:var(--cream);color:var(--red)}
+.c-dj{background:linear-gradient(90deg,#1A0608 0%,rgba(26,6,8,.94) 40%,rgba(26,6,8,.55) 100%),url(hero-dj.jpg) 120% 30%/68% auto no-repeat,#1A0608;color:var(--cream)}
+.c-dj .tag{background:var(--gold);color:#1A0608}
+.c-dj h3,.c-dj .go{color:var(--cream)}
+.c-dj .meta{color:var(--gold)}
+@media(max-width:700px){.c-dj{background:linear-gradient(180deg,rgba(26,6,8,.55) 0%,rgba(26,6,8,.9) 45%,#1A0608 70%),url(hero-dj.jpg) center 20%/cover no-repeat,#1A0608}}
 .c-piano{background:var(--night);color:var(--cream)}
 .c-piano .tag{background:var(--gold);color:var(--night)}
 .c-ableton{background:#fff;border:1px solid var(--line);color:var(--ink)}
