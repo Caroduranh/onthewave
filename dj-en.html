@@ -10,12 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="DJ from scratch · New groups: Mondays, Fridays and Saturdays · On the Wave">
 <meta property="og:description" content="Learn to mix with Caro Durán in NYC. New groups: Monday Dec 28, Friday Jan 8 and Saturday Jan 9. Includes a campus with class guides and a practice space.">
-<meta property="og:image" content="https://onthewavenyc.com/og-dj-en-3.jpg">
+<meta property="og:image" content="https://onthewavenyc.com/og-dj-en-4.jpg">
 <meta property="og:url" content="https://onthewavenyc.com/dj-en.html">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://onthewavenyc.com/og-dj-en-3.jpg">
+<meta name="twitter:image" content="https://onthewavenyc.com/og-dj-en-4.jpg">
 <link rel="alternate" hreflang="es" href="https://onthewavenyc.com/dj.html">
 <link rel="alternate" hreflang="en" href="https://onthewavenyc.com/dj-en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +72,17 @@ h2{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-1px}
 .check svg{flex:none;margin-top:2px}
 
 /* schedule */
+.cycles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.cyc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.cyb{align-self:flex-start;background:#1A0608;color:#D6B16A;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.cyc h3{font-size:34px;font-weight:400;margin:10px 0 0}
+.cyt{margin:0;font-weight:700;font-size:17px}.cys{margin:0;color:var(--muted)}
+.cyd{list-style:none;padding:0;margin:12px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cyd li{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.cyd small{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.cyd b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;margin-top:2px}
+.cyi{margin:6px 0 10px;font-size:13px;color:var(--muted)}.cyc-cta{margin-top:auto;text-align:center}
+.sep-note{margin-top:22px;padding:14px 18px;border-radius:14px;background:#1A0608;color:#F6EBDD;font-size:16px;line-height:1.5}.sep-note b{color:#D6B16A}
+@media (max-width:860px){.cycles{grid-template-columns:1fr}}
 .dates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
 .date{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
 .date small{display:block;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
@@ -218,15 +229,15 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
   <div class="hero">
     <div class="wrap">
       <div class="hin">
-      <p class="eyebrow">New groups · Mondays, Fridays and Saturdays</p>
+      <p class="eyebrow">3 new courses · Pick your day</p>
       <h1 class="serif">Learn to DJ<br>from scratch.</h1>
       <p class="sub">4 intensive sessions with Caro Durán. No experience and no gear needed: show up, learn, and leave mixing.</p>
       <a class="cta" href="#precio">Reserve your spot</a>
-      <p class="note">Monday Dec 28 · 6 p.m. &nbsp;·&nbsp; Friday Jan 8 · 6 p.m. &nbsp;·&nbsp; Saturday Jan 9 · 4 p.m.<br>Flux Studios, NYC</p>
+      <p class="note">Three separate courses, each with its own enrollment:<br>Course 1 · Mon Dec 28, 6 p.m.<br>Course 2 · Fri Jan 8, 6 p.m.<br>Course 3 · Sat Jan 9, 4 p.m.</p>
       <div class="cd-big" id="cd">
         <p class="cd-label" id="cd-label">We start in</p>
         <div class="cd-units" id="cd-units"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>sec</span></div></div>
-        <p class="cd-foot">First group: Monday, December 28 · 6 p.m. · Limited spots</p>
+        <p class="cd-foot">Course 1 (Mondays) starts December 28 · 6 p.m. · Limited spots</p>
       </div>
       </div>
     </div>
@@ -235,7 +246,7 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
   <div class="facts">
     <div class="fact"><b>4</b><span>intensive<br>3-hour sessions</span></div>
     <div class="fact"><b>12 h</b><span>of class<br>in total</span></div>
-    <div class="fact"><b>3 groups</b><span>Mondays, Fridays<br>or Saturdays</span></div>
+    <div class="fact"><b>3 courses</b><span>separate: pick<br>Mon, Fri or Sat</span></div>
     <div class="fact"><b>From 0</b><span>no experience<br>or gear needed</span></div>
   </div>
 
@@ -269,28 +280,18 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
 
   <section style="padding-top:0">
     <div class="wrap">
-      <h2 class="serif">Dates</h2>
-      <p class="lead">One month, four sessions. Every session is intensive: 3 hours of real practice.</p>
-      <p class="when" style="margin-top:28px"><strong>Monday group:</strong> 6:00 to 9:00 p.m.</p>
-      <div class="dates">
-        <div class="date"><small>Session 1</small><b>Dec 28</b><span>Monday</span></div>
-        <div class="date"><small>Session 2</small><b>Jan 4</b><span>Monday</span></div>
-        <div class="date"><small>Session 3</small><b>Jan 11</b><span>Monday</span></div>
-        <div class="date"><small>Session 4</small><b>Jan 18</b><span>Monday</span></div>
-      </div>
-      <p class="when" style="margin-top:28px"><strong>Friday group:</strong> 6:00 to 9:00 p.m.</p>
-      <div class="dates">
-        <div class="date"><small>Session 1</small><b>Jan 8</b><span>Friday</span></div>
-        <div class="date"><small>Session 2</small><b>Jan 15</b><span>Friday</span></div>
-        <div class="date"><small>Session 3</small><b>Jan 22</b><span>Friday</span></div>
-        <div class="date"><small>Session 4</small><b>Jan 29</b><span>Friday</span></div>
-      </div>
-      <p class="when" style="margin-top:28px"><strong>Saturday group:</strong> 4:00 to 7:00 p.m.</p>
-      <div class="dates">
-        <div class="date"><small>Session 1</small><b>Jan 9</b><span>Saturday</span></div>
-        <div class="date"><small>Session 2</small><b>Jan 16</b><span>Saturday</span></div>
-        <div class="date"><small>Session 3</small><b>Jan 23</b><span>Saturday</span></div>
-        <div class="date"><small>Session 4</small><b>Jan 30</b><span>Saturday</span></div>
+      <h2 class="serif">Pick your course</h2>
+      <p class="lead">We are opening <b>3 separate courses</b>. Each one is a full course of 4 three-hour sessions, with its own enrollment and its own spots. Pick the day that works for you.</p>
+      <div class="cycles">
+        <div class="cyc"><span class="cyb">Course 1</span><h3 class="serif">Mondays</h3><p class="cyt">6:00 to 9:00 p.m.</p><p class="cys">Starts Monday, December 28</p>
+          <ol class="cyd"><li><small>Session 1</small><b>Dec 28</b></li><li><small>Session 2</small><b>Jan 4</b></li><li><small>Session 3</small><b>Jan 11</b></li><li><small>Session 4</small><b>Jan 18</b></li></ol>
+          <p class="cyi">Its own enrollment · its own spots</p><a class="cta dark cyc-cta" href="https://wa.me/19293127742?text=Hi%20On%20the%20Wave%2C%20I%20want%20to%20join%20DJ%20from%20scratch%20Course%201%20%28Mondays%2C%20starts%20December%2028%29" target="_blank" rel="noopener">I want this course</a></div>
+        <div class="cyc"><span class="cyb">Course 2</span><h3 class="serif">Fridays</h3><p class="cyt">6:00 to 9:00 p.m.</p><p class="cys">Starts Friday, January 8</p>
+          <ol class="cyd"><li><small>Session 1</small><b>Jan 8</b></li><li><small>Session 2</small><b>Jan 15</b></li><li><small>Session 3</small><b>Jan 22</b></li><li><small>Session 4</small><b>Jan 29</b></li></ol>
+          <p class="cyi">Its own enrollment · its own spots</p><a class="cta dark cyc-cta" href="https://wa.me/19293127742?text=Hi%20On%20the%20Wave%2C%20I%20want%20to%20join%20DJ%20from%20scratch%20Course%202%20%28Fridays%2C%20starts%20January%208%29" target="_blank" rel="noopener">I want this course</a></div>
+        <div class="cyc"><span class="cyb">Course 3</span><h3 class="serif">Saturdays</h3><p class="cyt">4:00 to 7:00 p.m.</p><p class="cys">Starts Saturday, January 9</p>
+          <ol class="cyd"><li><small>Session 1</small><b>Jan 9</b></li><li><small>Session 2</small><b>Jan 16</b></li><li><small>Session 3</small><b>Jan 23</b></li><li><small>Session 4</small><b>Jan 30</b></li></ol>
+          <p class="cyi">Its own enrollment · its own spots</p><a class="cta dark cyc-cta" href="https://wa.me/19293127742?text=Hi%20On%20the%20Wave%2C%20I%20want%20to%20join%20DJ%20from%20scratch%20Course%203%20%28Saturdays%2C%20starts%20January%209%29" target="_blank" rel="noopener">I want this course</a></div>
       </div>
       <p class="when"><strong>Location:</strong> Flux Studios · 154 E 2nd St, New York, NY 10009 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Flux+Studios+154+E+2nd+St+New+York+NY+10009" style="color:var(--red);font-weight:600">View on Google Maps</a></p>
       <div class="map"><iframe src="https://www.google.com/maps?q=Flux+Studios,+154+E+2nd+St,+New+York,+NY+10009&amp;z=16&amp;output=embed" title="Map of Flux Studios" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
@@ -332,11 +333,11 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
       <div class="box">
         <span class="badge">Limited spots</span>
         <div class="big">$520</div>
-        <p style="margin:8px 0 18px;color:var(--muted)">Total course price</p>
+        <p style="margin:8px 0 18px;color:var(--muted)">Price per course · pick one of the 3</p>
         <div class="row"><span>Deposit today</span><strong>$50</strong></div>
         <div class="row"><span>Balance (paid at the first class)</span><strong>$470</strong></div>
         <div class="row"><span>Length</span><strong>4 sessions · 12 hours</strong></div>
-        <div class="row"><span>New groups</span><strong>Mondays 6 p.m. from Dec 28 · Fridays 6 p.m. from Jan 8 · Saturdays 4 p.m. from Jan 9</strong></div>
+        <div class="row"><span>Courses</span><strong>Course 1 · Mondays from Dec 28<br>Course 2 · Fridays from Jan 8<br>Course 3 · Saturdays from Jan 9</strong></div><div class="row"><span>When you book</span><strong>Tell us on WhatsApp which course you are joining</strong></div>
         <div class="row"><span>Includes</span><strong>Access to the On the Wave campus</strong></div>
         <div class="row"><span>Location</span><strong>Flux Studios, NYC</strong></div>
         <a class="cta dark" id="stripe" href="https://buy.stripe.com/3cIbIUePnchP0hr6m07g401">Pay the $50 deposit</a>
@@ -393,7 +394,7 @@ footer .brand{justify-content:center;color:var(--ink);margin-bottom:12px}
 </footer>
 
 <div class="sticky">
-  <p><strong>Mondays, Fridays or Saturdays</strong><br>From December 28</p>
+  <p><strong>3 courses · pick your day</strong><br>Mondays, Fridays or Saturdays</p>
   <a class="cta dark" href="#precio">Reserve</a>
 </div>
 
