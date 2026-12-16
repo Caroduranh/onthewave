@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Google Analytics (On the Wave) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DB7ZTQV18Z"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-DB7ZTQV18Z');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href||'';
+ if(/buy\.stripe\.com/.test(h)){var m=h.match(/client_reference_id=([^&]+)/);gtag('event','reservar_curso',{curso:m?decodeURIComponent(m[1]):'general',pagina:location.pathname});}
+ else if(/tour\.html/.test(h)){gtag('event','ver_tour_campus',{pagina:location.pathname});}
+ else if(/instagram\.com/.test(h)){gtag('event','click_instagram',{cuenta:(h.split('instagram.com/')[1]||'').replace(/\/.*/,''),pagina:location.pathname});}
+ else if(/wa\.me|whatsapp/.test(h)){gtag('event','click_whatsapp',{pagina:location.pathname});}
+},true);
+</script>
+
 <meta charset="utf-8">
 <script>(function(){try{var q=location.search;if(/[?&]lang=/.test(q))return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();var es=l.indexOf('es')===0;if(!es){location.replace('piano.html'+location.hash);}}catch(e){}})();</script>
 
