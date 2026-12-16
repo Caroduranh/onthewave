@@ -70,8 +70,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .lgo{background:var(--red);color:#fff}.lwa{border:1px solid var(--line);color:var(--ink)}
 .tourbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:rgba(214,177,106,.12);border:1px solid var(--gold);font-size:14px}
 .tourbar a{background:var(--gold);color:#0E111C;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px;white-space:nowrap}
-#tour{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,6,10,.72);padding:16px}
-#tour .box{max-width:520px;width:100%;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:26px}
+#tour{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,6,10,.72);padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#tour .box{max-width:520px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+@media(max-width:600px){#tour{padding:10px;align-items:center}#tour .box{padding:18px;border-radius:18px;max-height:calc(100dvh - 20px)}#tour h2{font-size:21px}#tour p{font-size:14px;margin-top:6px}#tour ol{margin-top:10px;gap:7px;font-size:14px}#tour li::before{width:24px;height:24px;font-size:12px}#tour button{margin-top:14px;min-height:46px;position:sticky;bottom:0;box-shadow:0 -10px 16px var(--p1)}}
 #tour h2{font-size:28px;text-transform:uppercase}
 #tour p{color:var(--mut);margin:10px 0 0}
 #tour ol{margin:16px 0 0;padding-left:0;list-style:none;display:grid;gap:10px;counter-reset:s}
@@ -1812,7 +1813,7 @@ $('#mlearn').onclick=()=>{learn={list:CTRL,i:0,wait:0};drawLearn()};
 /* ---------- tour: sin sesión, nada se guarda ---------- */
 (async()=>{
   done={};drawCrate();
-  $('#tourgo').onclick=()=>{$('#tour').remove()};
+  $('#tourgo').onclick=()=>{$('#tour').remove()};$('#tour').onclick=e=>{if(e.target.id==='tour')e.target.remove()};
   const h=location.hash.slice(1);if(TOPICS.some(t=>t.id===h))open(h);
 })();
 }
